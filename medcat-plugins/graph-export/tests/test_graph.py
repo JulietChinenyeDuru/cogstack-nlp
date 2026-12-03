@@ -5,8 +5,17 @@ import unittest
 from unittest.mock import MagicMock
 
 from medcat_graph_export import (
-    build_graph, export_neo4j_csv, patients_with_concepts, node_id,
-    CONCEPT, DOCUMENT, PATIENT, MENTIONS, IS_A, HAS_DOCUMENT)
+    CONCEPT,
+    DOCUMENT,
+    HAS_DOCUMENT,
+    IS_A,
+    MENTIONS,
+    PATIENT,
+    build_graph,
+    export_neo4j_csv,
+    node_id,
+    patients_with_concepts,
+)
 
 
 def _ent(cui: str, start: int, end: int, acc: float = 1.0,

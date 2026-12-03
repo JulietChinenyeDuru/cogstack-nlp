@@ -1,10 +1,10 @@
 """Build a patient - document - concept knowledge graph from MedCAT output."""
-from typing import Any, Callable, Iterable, Mapping, Optional, Union
+from collections.abc import Callable, Iterable, Mapping
+from typing import Any
 
 import networkx as nx
 from medcat.cdb import CDB
 from medcat.data.entities import Entities, Entity
-
 
 # node labels
 PATIENT = "Patient"
@@ -17,7 +17,7 @@ MENTIONS = "MENTIONS"
 IS_A = "IS_A"
 
 EntityFilter = Callable[[Entity], bool]
-DocId = Union[str, int]
+DocId = str | int
 
 
 def node_id(label: str, key: DocId) -> str:
@@ -90,11 +90,10 @@ def add_concept_hierarchy(graph: nx.MultiDiGraph, cdb: CDB,
 
 
 def build_graph(docs: Mapping[DocId, Entities], cdb: CDB,
-                doc2patient: Optional[Mapping[DocId, DocId]] = None,
-                doc_properties: Optional[
-                    Mapping[DocId, Mapping[str, Any]]] = None,
+                doc2patient: Mapping[DocId, DocId] | None = None,
+                doc_properties: Mapping[DocId, Mapping[str, Any]] | None = None,
                 min_acc: float = 0.0,
-                entity_filter: Optional[EntityFilter] = None,
+                entity_filter: EntityFilter | None = None,
                 include_hierarchy: bool = True,
                 ) -> nx.MultiDiGraph:
     """Builds a knowledge graph from MedCAT annotations.
@@ -110,13 +109,13 @@ def build_graph(docs: Mapping[DocId, Entities], cdb: CDB,
             `CAT.get_entities` for that document.
         cdb (CDB): The concept database of the model that made the
             annotations.
-        doc2patient (Optional[Mapping[DocId, DocId]]): Document ID to
+        doc2patient (Mapping[DocId, DocId] | None): Document ID to
             patient ID. If not given, no patient nodes are created.
-        doc_properties (Optional[Mapping[DocId, Mapping[str, Any]]]):
+        doc_properties (Mapping[DocId, Mapping[str, Any]] | None):
             Extra properties (e.g a timestamp) to set on each document node.
         min_acc (float): Skip entities with an accuracy below this.
             Defaults to 0.0.
-        entity_filter (Optional[EntityFilter]): If given, only entities
+        entity_filter (EntityFilter | None): If given, only entities
             for which this returns True are added.
         include_hierarchy (bool): Whether to add IS_A edges between the
             mentioned concepts. Defaults to True.
@@ -161,7 +160,7 @@ def patients_with_concepts(graph: nx.MultiDiGraph,
     Returns:
         set[str]: The matching patient IDs.
     """
-    result: Optional[set[str]] = None
+    result: set[str] | None = None
     for cui in cuis:
         c_id = node_id(CONCEPT, cui)
         pts: set[str] = set()

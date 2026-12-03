@@ -7,7 +7,6 @@ from typing import Any
 
 import networkx as nx
 
-
 IMPORT_SCRIPT_NAME = "import.cypher"
 
 
@@ -71,13 +70,13 @@ def export_neo4j_csv(graph: nx.MultiDiGraph, output_dir: str) -> str:
     for label in sorted(nodes):
         file_name = f"nodes_{label.lower()}.csv"
         cols = _write_csv(os.path.join(output_dir, file_name), nodes[label])
-        statements.append(
+        statements.extend((
             f"CREATE CONSTRAINT {label.lower()}_id IF NOT EXISTS "
-            f"FOR (n:{label}) REQUIRE n.id IS UNIQUE;")
-        statements.append(
+            f"FOR (n:{label}) REQUIRE n.id IS UNIQUE;",
             f"LOAD CSV WITH HEADERS FROM 'file:///{file_name}' AS row "
             f"MERGE (n:{label} {{id: row.id}}) "
-            f"{_set_clause('n', cols, {'id'})};")
+            f"{_set_clause('n', cols, {'id'})};",
+        ))
     for rel_type in sorted(rels):
         file_name = f"rels_{rel_type.lower()}.csv"
         cols = _write_csv(os.path.join(output_dir, file_name), rels[rel_type])

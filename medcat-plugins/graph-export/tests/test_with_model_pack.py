@@ -3,9 +3,7 @@ import unittest
 
 from medcat.cat import CAT
 
-from medcat_graph_export import (
-    build_graph, patients_with_concepts, node_id, CONCEPT)
-
+from medcat_graph_export import CONCEPT, build_graph, node_id, patients_with_concepts
 
 MODEL_PACK = os.path.join(
     os.path.dirname(__file__), "..", "..", "..", "medcat-test-models",

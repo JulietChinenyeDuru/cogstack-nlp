@@ -49,3 +49,9 @@ tag_regex = "^medcat-graph-export/v(?P<version>\\d+(?:\\.\\d+)*)(?:[ab]\\d+|rc\\
 version_scheme = "post-release"
 local_scheme = "no-local-version"
 git_describe_command = "git describe --dirty --tags --long --match 'medcat-graph-export/v*'"
+
+[tool.ruff.lint]
+# 1. Enable some extra checks for ruff
+select = ["E", "F"]
+# ignore unused local variables
+ignore = ["F841"]
