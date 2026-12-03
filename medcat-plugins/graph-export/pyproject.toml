@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel",  "setuptools_scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medcat_graph_export"
+dynamic = ["version"]
+description = "Build patient - document - concept knowledge graphs from MedCAT annotations and export them to networkx or Neo4j"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [
+    { name="Juliet Chinenye Duru" }
+]
+requires-python = ">=3.11"
+
+keywords = ["MedCAT", "knowledge graph", "Neo4j"]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: Apache Software License"
+]
+
+dependencies = [
+    "medcat>=2.5",
+    "networkx",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff",
+    "mypy",
+    "types-networkx",
+]
+
+[project.urls]
+Homepage = "https://github.com/CogStack/cogstack-nlp/tree/main/medcat-plugins/graph-export"
+Repository = "https://github.com/CogStack/cogstack-nlp/tree/main/medcat-plugins/graph-export"
+Issues = "https://github.com/CogStack/cogstack-nlp/issues"
+
+[tool.setuptools_scm]
+root = "../.."
+tag_regex = "^medcat-graph-export/v(?P<version>\\d+(?:\\.\\d+)*)(?:[ab]\\d+|rc\\d+)?$"
+version_scheme = "post-release"
+local_scheme = "no-local-version"
+git_describe_command = "git describe --dirty --tags --long --match 'medcat-graph-export/v*'"
